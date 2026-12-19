@@ -1,0 +1,345 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'PC90318.selectVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.mixedOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.tensorIndep' depends on axioms: [Quot.sound]
+'PC90318.missingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.fourBound' depends on axioms: [propext, Quot.sound]
+'PC90318.sixExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.conditional63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.triangleHandshake' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.oddTriple' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.graphReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.at61' does not depend on any axioms
+'PC90318.cancelSigns' depends on axioms: [propext, Quot.sound]
+'PC90318.boundViaCosets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.regular' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.degreeFour' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.blockOdd' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.blockSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reduction63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Walsh.shortCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.adjacencyRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionWithRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.fullLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.rankLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreePlusBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionLocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.fourBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.partialHit' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.threeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.largeDegree63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.noThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.fiveBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.highProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.cutGram' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.width' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.missesTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.noFull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.exteriorLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.projection' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.widePair' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.blockPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.cutConflict' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.twoBlockDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeTwenty63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.reductionCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.missedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.missingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.getProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.productOrth' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.extraThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.fourLoads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.excludeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.onlySix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeSixteen61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.tripleSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.distinguished' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.excludeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeSixteen63' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.degreeSixteen63 {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (base : α) (high : 16 ≤ G.deg base) : 63 ≤ G.V.length
+'PC90318.Graph.allThinFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.thinAcross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.squareMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.componentEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeNotFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.thinParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.remainingDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.residual {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) (small : G.V.length ≤ 61) :
+  ∃ x, (G.deg x = 8 ∨ G.deg x = 12) ∧ ∀ (i : α), i ∈ G.nbrs x → ∃ j, j ∈ G.nbrs x ∧ i ≠ j ∧ 4 ≤ G.codeg i j
+'PC90318.Graph.compAll' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.layerParity' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.layerDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.layerCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.noComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.largeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.largeCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.fourthColumn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeNotEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.onlyTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.onlyTwelve {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) (small : G.V.length ≤ 61) (x : α) : G.deg x = 12
+'PC90318.Graph.noDisjointPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.transferFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.turnCodeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.evenWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.residualTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.residualTwelve {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) (small : G.V.length ≤ 61) :
+  ∃ x, G.deg x = 12 ∧ (∀ (i : α), ¬G.Thin x i) ∧ G.incidences 42 x % 2 = 0
+'PC90318.Graph.localConditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.boundOfClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.boundOfClassification {α : Type} (G : Graph α) [DecidableEq α] (cert : Classification) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+'PC90318.Graph.Local12.weightCharge' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.chooseMark' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.boundOfMarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfMarked {α : Type} [DecidableEq α] (G : Graph α) (cert : MarkedParity) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+'PC90318.Graph.Local12.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Encoding.eight' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Encoding.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfMasks' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfMasks {α : Type} (G : Graph α) [DecidableEq α] (cert : MaskParity) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+'PC90318.Graph.Local12.Window.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Window.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Window.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Window.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Window.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfCover {α : Type} (G : Graph α) [DecidableEq α]
+  (cert : ∀ (F : List Nat), Table F → Covered (star F)) (flat : G.Flat) (conn : G.Connected) (odd : G.V.length % 2 = 1)
+  (order : 3 < G.V.length) : 63 ≤ G.V.length
+'PC90318.Graph.Local12.firstChecked' depends on axioms: [propext]
+'PC90318.Graph.Local12.firstImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Fast.fastEq' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Fast.secondImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Fast.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Fast.batchSize' does not depend on any axioms
+'PC90318.Graph.Local12.Fast.batchImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfCatalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.solvedByProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.solvedBatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfRemaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfRemaining {α : Type} (G : Graph α) [DecidableEq α] (coverage : Covers (batch ++ remaining))
+  (rest : Solves remaining) (flat : G.Flat) (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) :
+  63 ≤ G.V.length
+'PC90318.Graph.Local12.Ready.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Branch.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Budget.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Budget.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Lists.done1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Lists.done2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.Lists.done5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.solvedRemaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.allCompletions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfCoverage {α : Type} (G : Graph α) [DecidableEq α] (coverage : Covers (batch ++ remaining))
+  (flat : G.Flat) (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+
+Checking Reflection
+'PC90318.Graph.Local12.Orth.Basis.move' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Orth.Basis.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Descent
+'PC90318.Graph.Local12.Orth.reduction' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Orth.basisInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Relabel
+'PC90318.Graph.Local12.Order.mirror' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Listed.pull' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.Local12.Same.reverse' depends on axioms: [propext, Quot.sound]
+
+Checking Orbit
+'PC90318.Graph.Local12.coverageOfClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfClosure {α : Type} (G : Graph α) [DecidableEq α] (closed : Closed extended) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+
+Checking Frontier
+'PC90318.Graph.Local12.frontierSize' depends on axioms: [propext]
+'PC90318.Graph.Local12.inSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.boundOfFrontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfFrontier {α : Type} (G : Graph α) [DecidableEq α]
+  (check : ∀ (T : List Nat), T ∈ frontier → ∀ (a : Nat), a ∈ T → pop a = 2 → Verified T a) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+
+Checking Routing
+'PC90318.Graph.Local12.closureByRoutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Assignments
+'PC90318.Graph.Local12.choiceCheck' depends on axioms: [propext]
+'PC90318.Graph.Local12.boundOfChosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.Local12.boundOfChosen {α : Type} (G : Graph α) [DecidableEq α] (c : Complete chosen) (flat : G.Flat)
+  (conn : G.Connected) (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+
+Checking OrbitCert00
+'PC90318.Graph.Local12.v23_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v21_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v15_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v24_3' depends on axioms: [propext]
+'PC90318.Graph.Local12.v19_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v17_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v16_2049' depends on axioms: [propext]
+
+Checking OrbitCert01
+'PC90318.Graph.Local12.v10_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v9_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v12_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v26_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v20_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v11_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v28_2049' depends on axioms: [propext]
+
+Checking OrbitCert02
+'PC90318.Graph.Local12.v51_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v92_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v41_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v52_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v8_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v3_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v22_2049' depends on axioms: [propext]
+
+Checking OrbitCert03
+'PC90318.Graph.Local12.v5_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v7_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v1_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v13_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v90_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v31_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v4_2049' depends on axioms: [propext]
+
+Checking OrbitCert04
+'PC90318.Graph.Local12.v14_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v163_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v38_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v2_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v6_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v56_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v68_2049' depends on axioms: [propext]
+
+Checking OrbitCert05
+'PC90318.Graph.Local12.v25_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v161_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v34_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v18_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v158_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v27_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v29_2049' depends on axioms: [propext]
+
+Checking OrbitCert06
+'PC90318.Graph.Local12.v44_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v154_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v171_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v39_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v53_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v160_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v33_2049' depends on axioms: [propext]
+
+Checking OrbitCert07
+'PC90318.Graph.Local12.v43_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v151_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v149_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v167_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v50_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v60_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v145_33' depends on axioms: [propext]
+
+Checking OrbitCert08
+'PC90318.Graph.Local12.v147_257' depends on axioms: [propext]
+'PC90318.Graph.Local12.v148_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v155_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v165_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v172_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v157_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v153_513' depends on axioms: [propext]
+
+Checking OrbitCert09
+'PC90318.Graph.Local12.v159_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v162_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v40_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v146_129' depends on axioms: [propext]
+'PC90318.Graph.Local12.v150_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v87_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v107_2049' depends on axioms: [propext]
+
+Checking OrbitCert10
+'PC90318.Graph.Local12.v156_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v170_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v108_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v118_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v169_1025' depends on axioms: [propext]
+'PC90318.Graph.Local12.v89_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v173_1025' depends on axioms: [propext]
+
+Checking OrbitCert11
+'PC90318.Graph.Local12.v91_2049' depends on axioms: [propext]
+'PC90318.Graph.Local12.v166_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v168_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v174_513' depends on axioms: [propext]
+'PC90318.Graph.Local12.v152_129' depends on axioms: [propext]
+'PC90318.Graph.Local12.v0_3' depends on axioms: [propext]
+
+Checking Group00
+'PC90318.Graph.Local12.group00' depends on axioms: [propext]
+
+Checking Group01
+'PC90318.Graph.Local12.group01' depends on axioms: [propext]
+
+Checking Group02
+'PC90318.Graph.Local12.group02' depends on axioms: [propext]
+
+Checking Group03
+'PC90318.Graph.Local12.group03' depends on axioms: [propext]
+
+Checking Group04
+'PC90318.Graph.Local12.group04' depends on axioms: [propext]
+
+Checking Group05
+'PC90318.Graph.Local12.group05' depends on axioms: [propext]
+
+Checking Group06
+'PC90318.Graph.Local12.group06' depends on axioms: [propext]
+
+Checking Group07
+'PC90318.Graph.Local12.group07' depends on axioms: [propext]
+
+Checking Group08
+'PC90318.Graph.Local12.group08' depends on axioms: [propext]
+
+Checking Group09
+'PC90318.Graph.Local12.group09' depends on axioms: [propext]
+
+Checking Group10
+'PC90318.Graph.Local12.group10' depends on axioms: [propext]
+
+Checking Group11
+'PC90318.Graph.Local12.group11' depends on axioms: [propext]
+
+Checking Order63
+'PC90318.Graph.Local12.chosenComplete' depends on axioms: [propext]
+'PC90318.Graph.Local12.catalogueComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Local12.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.orderAtLeast63 {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 63 ≤ G.V.length
+'PC90318.Graph.orderAtLeast63' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checking Audit
+Verified dependency PC90318.Graph.rankLower
+Verified dependency PC90318.Graph.adjacencyRank
+Verified dependency PC90318.Graph.onlyTwelve
+Verified dependency PC90318.Graph.residualTwelve
+Verified dependency PC90318.Graph.Local12.allCompletions
+Verified dependency PC90318.Graph.Local12.catalogueComplete
+Verified dependency PC90318.Graph.Local12.chosenComplete
+Axioms [Classical.choice, propext, Quot.sound]
+

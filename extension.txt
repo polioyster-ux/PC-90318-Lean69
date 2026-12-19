@@ -1,0 +1,33 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Rank77
+'PC90318.Walsh.shortCode77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.adjacencyRank77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Seven
+'PC90318.Graph.sevenWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.highDegree75' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.highDegree75 {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (base : α) (high : 24 ≤ G.deg base) : 75 ≤ G.V.length
+Checking Rank85
+'PC90318.Walsh.shortCode85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.adjacencyRank85' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualCut
+'PC90318.Graph.sharpWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.highDegree83' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Color
+'PC90318.Graph.SevenColor.checked' depends on axioms: [propext]
+Checking Lift
+'PC90318.Graph.colorExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.colorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rank93
+'PC90318.Walsh.shortCode93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.adjacencyRank93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bounds
+'PC90318.Graph.tripleSide20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.distinguished20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeTwenty75' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.residual16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.degreeBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.residual16 {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) (small : G.V.length ≤ 73) (base : α) : G.deg base = 16
+PC90318.Graph.degreeBands {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (base : α) (high : 28 ≤ G.deg base) : 87 ≤ G.V.length ∧ (32 ≤ G.deg base → 95 ≤ G.V.length)

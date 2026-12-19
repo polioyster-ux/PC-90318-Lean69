@@ -1,0 +1,60 @@
+Incremental verification. 87 baseline sources match Lean69 by SHA-256. Reusing compiled baseline only.
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking Pivots
+'PC90318.Graph.Pivots.strictOrth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Circuits
+'PC90318.Graph.Pivots.findCircuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductBound
+'PC90318.Graph.Pivots.tensorWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Pivots.tensorStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Joint67
+'PC90318.Graph.jointLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.excludeFour67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recut
+Checking CellSize
+'PC90318.Graph.Cell.colorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CellCount
+Checking TwoCells
+'PC90318.Graph.Cell.unionSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LargeLayer
+Checking LayerParity
+'PC90318.Graph.Iso16.noTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rank67
+'PC90318.Walsh.shortCode67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.adjacencyRank67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quotient67
+'PC90318.Graph.Iso16.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Signature67
+'PC90318.Graph.Iso16.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Independent67
+'PC90318.Graph.Iso16.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixTypes
+SixTypes.lean:16:0: warning: automatically included section variable(s) unused in theorem 'PC90318.Graph.Ten.nd':
+  p
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit p in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking SixGroups
+Checking SixPartition
+Checking PackSix
+Checking PackTest
+'PC90318.Graph.Ten.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllowedSix
+'PC90318.Graph.Ten.jointIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.Ten.sideCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixLoads
+'PC90318.Graph.Ten.finalCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Order69
+'PC90318.Graph.Ten.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.orderAtLeast69' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.orderAtLeast69 {α : Type} [DecidableEq α] (G : Graph α) (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) : 69 ≤ G.V.length
+Checking Audit69
+Verified dependency PC90318.Graph.residual67
+Verified dependency PC90318.Graph.excludeFour67
+Verified dependency PC90318.Graph.Iso16.impossible
+Verified dependency PC90318.Graph.Ten.impossible
+Verified dependency PC90318.Graph.SixMasks.allChecks
+Verified dependency PC90318.Graph.Ten.tested
+Verified dependency PC90318.Graph.adjacencyRank67
+Axioms [propext, Quot.sound, Classical.choice]

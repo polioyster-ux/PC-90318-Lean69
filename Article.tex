@@ -1,0 +1,195 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={A 69-vertex bound for flat binary graph geometries},pdfauthor={Nataliya Polikarpova}}
+\setlength{\emergencystretch}{3em}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\file}[1]{\textnormal{#1}}
+\title{A 69-vertex bound for flat binary graph geometries\\[3pt]
+\large A Lean 4 proof for Physics Commons PC-90318}
+\author{Nataliya Polikarpova\\[3pt]\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exclude order 67 for odd-order noncycle counterexamples to Majid's flat graph conjecture. This raises the lower bound of Zhang and Cui from 67 to 69. The proof uses a rank estimate for families of binary rank-one matrices, a finite classification of the projections onto six isolated labels, and a two-dimensional quotient for an independent neighbourhood. The accompanying Lean 4 development proves the bound directly from the two graph tests in PC-90318. Whether any such counterexample exists remains open.
+\end{abstract}
+
+\section{Statement and scope}
+Let $G$ be the adjacency matrix of a finite connected simple undirected graph of odd order $n>3$. We identify a vertex with its index and write $N(x)$ for its open neighbourhood. Following the graph formulation in \cite{Problem}, impose the following conditions.
+\begin{enumerate}
+\item Distinct vertices have even codegree.
+\item For every pair of oriented edges $(x,y),(b,c)$, the bit
+\[
+ [v=y]+(1+[v=c])\bigl(|N(v)\cap N(y)\cap N(c)|+G_{xc}\bigr)\pmod 2
+\]
+is constant on $N(x)\cap N(b)$. The edges may coincide, and an empty intersection imposes no condition.
+\end{enumerate}
+
+\noindent\textbf{Theorem.} Every graph satisfying these hypotheses has $n\ge69$.
+
+For a noncycle, the graph tests express the relevant flatness condition in the minimal calculus over $\F$ by Majid's Theorem 4.1 and Lemma 4.2 \cite{Majid,Problem}. Thus the theorem gives a necessary order bound for a counterexample to Conjecture 4.7. The formal theorem begins with the graph tests. The passage from differential geometry to those tests is a cited result.
+
+The earlier Lean development \cite{Lean} excluded orders below 29. Zhang and Cui obtained the bound 53 \cite{Degree,Cuts,Submission}, followed by 63 in \cite{P63} and 67 in \cite{Z67}. The new order excluded here is precisely 67. We give the main calculations below and identify the formal lemmas for the reductions and finite checks. All vector spaces and matrix identities use $\F$ unless a count is indicated.
+
+\section{Reduction to three configurations}
+Suppose $n\le67$. The graph is regular of degree 16 by \file{Bounds.residual16} (here and below a file name before a dot indicates where to find a lemma). This step includes the degree exclusions and the finite degree-twelve certificate in the development. The adjacency matrix satisfies $G^2=0$. Its rank is even since it is alternating, so $\rk G\le32$. The formal proof of this upper bound uses a doubly even code estimate in \file{Rank67}.
+
+Apply the handshaking lemma to the subgraph of edges in triangles as in \cite{P63}. Since $n$ is odd, some vertex $x$ has an even number of incident edges in this subgraph. Write $I=N(x)$ and use the 16 elements of $I$ as row labels. For $c\ne x$ keep each nonempty column $S_c=I\cap N(c)$. Call the columns with $c\notin I$ exterior and denote their number by $d\le n-17\le50$.
+
+Each column has even size. Two distinct columns that meet have odd intersection, by the odd common-neighbour count for triples with a witness \cite{Degree}. In particular no column contains another. Each label occurs 15 times. The numbers of occurrences of a pair and of a triple of distinct labels are respectively odd and even, since the deleted column at $x$ contained every label.
+
+Use the bipartite incidence graph between two copies of $I$ \cite{Z67}. The row sets of the components with edges are the active blocks. Isolated rows are singleton blocks. An active block has odd size at least three, and the number of active blocks is even by the choice of $x$. An exterior column meets an active block in zero or an odd number of labels, always fewer than its size. Its footprint, the set of blocks it meets, has even cardinality. The number $p$ of blocks is even and at least four.
+
+Let $M_A$ be the exterior columns missing an active block $A$. On the other rows their binary Gram matrix has entry zero within a block and one between blocks, including singletons (\file{Missing.outsideGram}). With at least two active blocks, $|M_A|\ge p+2$ \cite{P63,Z67}. A block of size three or five meets at least 39 exterior columns \cite{Z67}, as verified in \file{Small} and \file{TightFive}. Thus $|M_A|\le11$ for such a block.
+
+\paragraph{Four or more active blocks.}
+The smallest has size three, and another, $A$, has size at most five. Fix a third active block $C$. For any row of the size-three block, the projections onto $C$ of columns in $M_A$ through that row sum to $\one$ by the Gram identity. The number of nonzero projections is odd and cannot be one. The row weight in $M_A$ is even, hence at least four. A column meets at most one label of the size-three block. This requires at least twelve columns in $M_A$, a contradiction.
+
+\paragraph{Two active blocks.}
+Order them by $a=|A|\le b=|B|$. If $a+b\le 8$, then $a\le 3$ and $p+2\ge12$, again impossible. For $a+b=12$ there are four singletons. For each singleton $i$, the $B$-projections in $M_A$ through $i$ sum to $\one$, and so do those avoiding $i$, since all $B$-row weights are even. Each part therefore has at least three nonzero projections. The columns meeting $B$ contribute at least twelve singleton incidences across at most eleven columns, so one contains three singletons and misses a fourth, $e$.
+
+We recall the four-singleton argument of \cite[Sec.~4]{Z67}. Each singleton lies in a pure column missing both blocks, by inclusion-exclusion on footprints. A pure column through one of the three must contain $e$, by odd intersection with the triple just found. A column through $e$ meeting $A$ cannot contain any of the three as well. Indeed a pure column through that additional singleton would then have to contain all four, and intersection with it would force the new column to take exactly three singletons. Its intersection with the original triple would be two, since it must miss $B$ by parity. Consequently the columns meeting $A$ through $e$ use only $e$ among the singletons and miss $B$. Their $A$-projections are orthonormal, giving at most five columns. At most $11-3=8$ further columns through $e$ lie in $M_A$, contradicting the required 15. See \file{Six67.excludeSix67}.
+
+Thus \file{Residual67.residual67} leaves only
+\[
+\begin{array}{c|c|c}
+\text{active blocks}&\text{singletons}&\text{sizes}\\ \hline
+2&2&(3,11),(5,9),(7,7)\\
+2&6&(3,7),(5,5)\\
+0&16&\text{independent neighbourhood}.
+\end{array}
+\]
+
+\section{Two singletons and a rank estimate}
+A pure column exists by counting on a singleton and using the footprint parities in \cite[Sec.~2]{Z67}. It consists of the two singletons. No other column contains both, by noncontainment. Therefore 29 columns contain a singleton. The remaining $h=d-29\le21$ exterior columns meet both active blocks. Let $Y,Z$ be their restrictions to $A,B$. The cut and mixed triple identities of \cite{P63,Z67} give
+\[
+ YY^t=I_a,\qquad ZZ^t=I_b,\qquad YZ^t=J,
+\]
+where $J$ is the all-one matrix. The two row spaces meet in exactly the line of ones. Indeed either row sum is $\one$, and the cross Gram matrix has rank one while each row space is nondegenerate. Their sum has dimension 13.
+
+Put $u_j=\one+Y_j$, $v_j=\one+Z_j$ for column $j$. Neither factor vanishes, and the factor spans have dimensions $a-1,b-1$ since complementation here acts by $I+J$. The matrix with columns $u_j\otimes v_j$ has its rows orthogonal to the rows of $Y$ and $Z$ by \file{Joint.productOrth}. Its rank $\ell$ is at most $h-13$. In particular the tensors sum to zero. They are distinct since a nonzero binary rank-one matrix determines its factors.
+
+\paragraph{Rank lemma.}
+A family of nonzero rank-one matrices can be partitioned into parts with independent spans such that in each part of rank $k$ the sum of the two factor dimensions is at most $k+1$.
+
+Start with singleton parts for a basis chosen from the family. For each remaining matrix, write it as a sum of nonzero matrices $W_i$ in the $s$ contributing parts and merge those parts with the new matrix. Write $W_i=P_iQ_i^t$ using full-column-rank factors of width $r_i$ in the corresponding factor spaces. For the horizontal concatenations $P,Q$, the matrix $PQ^t$ has rank one. Sylvester's inequality gives
+\[
+ \rk P+\rk Q\le 1+\sum_i r_i.
+\]
+Thus merging the two sets of factor spaces loses at least $\sum_i r_i-1\ge s-1$ dimensions. This follows first for the subspaces spanned by the chosen factors and then for the full spaces by inclusion of the kernels of the addition maps. The added matrix contributes no new factor dimension, as seen from its column and row spaces. This proves the lemma by induction.
+
+If there are $k_0$ final parts, each sums to zero and has rank at least two by distinctness. Hence
+\[
+ 12\le\ell+k_0,\qquad 2k_0\le\ell\le8.
+\]
+Equality forces four parts of rank two. Each contains at most three distinct nonzero binary matrices, giving $h\le12$ although $h\ge13+\ell=21$. The formal argument uses the strict dimension inequality in \file{ProductBound.tensorStrict} for the product space with its additional orthogonality conditions. It yields $h\ge22$ in \file{Joint67.jointLarge}.
+
+\section{Six singleton labels}
+Let $P$ denote the six singletons. Write $M=M_A$, so $10\le m=|M|\le11$ and $(a,b)$ is $(3,7)$ or $(5,5)$. The Gram matrix on $P$ is $I_6+J$, that on $B$ vanishes, and the cross matrix is all ones.
+
+\subsection{Three types of nonzero projection}
+The six rows of $P$ span a nondegenerate space since $(I_6+J)^2=I_6$. The orthogonal projection of every $B$-row onto that space equals the sum of the six rows. This sum has zero square. The residual rows therefore span a totally isotropic subspace of a nondegenerate space of dimension $m-6\le5$. Its dimension is at most two, so the restriction to $B$ has rank at most three.
+
+The all-one vector on $B$ belongs to the column span by the cross Gram identity. Express it in a basis of columns. Each basis column has odd weight and none is full. Since $b$ is odd, exactly three basis vectors are needed. Their sum is full and every two sum to an even vector. The only possible nonzero projections are therefore those three basis vectors. Call their supports $B_1,B_2,B_3$ and their groups of columns $U,V,W$. Denote the pure columns by $Q$. Even row weights on $B$ imply even multiplicity of each basis vector. Moreover, for every singleton the columns containing it sum on $B$ to $\one$. Each of the three groups therefore contains that singleton an odd number of times. The same holds for $Q$ by the even diagonal of the Gram matrix on $P$.
+
+Since $Q$ is nonempty and $m\le11$, one group, say $U$, has size two. Its two projections onto $P$ are complementary. Every label of $B$ occurs in one or three of the $B_j$. If some label occurs in all three, any column of $V$ meets both columns of $U$ on $B$ in the same nonempty set. Both complete intersections must be odd. But their two contributions on $P$ sum to the odd weight of the $V$-column on $P$. This contradiction proves that the $B_j$ partition $B$.
+
+\subsection{A finite implication on six bits}
+Encode a subset of $P$ by its mask from 0 to 63. We use $U,V,W,Q$ also for the lists of masks. Each list has distinct nonzero entries. Within one group, repeated masks would repeat the full column. The first three lists have odd weights, the fourth even weights, and each has bitwise sum (XOR) 63. Within a nonpure group, distinct masks intersect evenly because the common $B$-part has odd size. Between groups, and within $Q$, intersections are empty or odd. For each one-bit label $i$, the XOR of all masks containing $i$ is $63\mathbin{\mathrm{xor}}i$, by the Gram matrix on $P$.
+
+For a column meeting $A$ consider its nonempty mask $z$ on $P$. Define two sets of candidates.
+\begin{itemize}
+\item $S$ consists of odd masks meeting each entry of $M$ in zero or an odd number of bits. This covers columns missing $B$.
+\item $T$ consists of even masks meeting each entry of $Q$ in zero or an odd number of bits. For each of $U,V,W$, require either the same rule throughout that group or even intersection throughout it, with the latter true for at least one group.
+\end{itemize}
+Indeed, for a column meeting both blocks, its intersection on $B$ with members of a given group has fixed size. If that size is odd, every intersection on $P$ is even. If positive even, every intersection on $P$ is odd. If zero, the empty-or-odd rule applies. At least one size is odd because the $B_j$ partition $B$ and the column meets $B$ oddly.
+
+Call a label good if the members of $S$ containing it have pairwise odd intersection. Through a good label the columns meeting $A$ but missing $B$ have orthonormal $A$-projections. This holds even for two equal masks, whose weight is odd. Thus there are at most $a$ such columns.
+
+\paragraph{Finite lemma.}
+For all lists satisfying the preceding restrictions, one of the following holds.
+\begin{enumerate}
+\item A good label occurs at most eight times in $M$ and belongs to no member of $T$.
+\item Two labels $L$ occur once each in $Q$ and four times each in $M$. The other four labels $H$ are good and occur three times each in $Q$ and six times each in $M$. Every $z\in T$ satisfies $|z\cap H|\le |z\cap L|$.
+\end{enumerate}
+
+The finite proof uses \file{SixMasks} and \file{MaskSound}. Generate lists in increasing order, filtering the remaining candidates after every choice by the pair condition. Start with each complementary odd pair for $U$ (16 possibilities). Generate $V,W$ with lengths in $\{2,4,6\}$ and combined length at most eight. For each $m=10,11$, fill the remaining positions with $Q$. Check the XOR conditions, the between-group constraints and the six Gram rows. For each survivor form $S,T$ by scanning masks 1 through 63 and test the disjunction. The kernel evaluates \file{allChecks}. The lemma \file{verified} proves coverage of arbitrary admissible sorted lists. The interface from the graph to these lists is \file{Ten.tested}, and \file{AllowedSix} proves the inclusions in $S,T$.
+
+In the first alternative the label in question occurs at most $8+a\le13$ times instead of 15. In the second, if $a=3$, columns meeting $A$ supply $4(15-6)=36$ incidences on $H$. At most twelve occur without $B$. Joint columns must therefore supply at least 24, exceeding the $2(15-4)=22$ available on $L$.
+
+If $a=b=5$, interchange the blocks. Both satisfy the same width bound. The pure columns are unchanged, hence so are $L,H$. By inclusion-exclusion, the joint columns have
+\[
+ 4(15-6-6+3)=24\quad\text{incidences on }H,\qquad
+ 2(15-4-4+1)=16\quad\text{on }L.
+\]
+Again the mask inequality fails. Empty masks contribute zero to both counts. This finishes \file{Ten.impossible}.
+
+\section{An independent neighbourhood}
+We adapt the change of endpoint of Zhang and Cui \cite[Secs.~7--8]{Z67}. Write $D$ for the second layer and $H$ for the vertices beyond it. Here all $d$ nonempty columns are in $D$. We use $31\le d\le50$. For the lower bound average the widths of odd subsets of $I$, counting columns that meet the subset oddly. Each column contributes half the time, since its support is nonempty and proper. Every width is at least 15 by the cut bound. There are two disjoint columns by the clique bound of 15 and the dimension estimate $d\ge28$ in \file{Family}. They do not cover $I$ by the no-complement lemma. Taking one label in each and one outside gives a width at least 19 by \file{Projection.widePair}. Hence $d/2>15$.
+
+\paragraph{Changing the endpoint.}
+For $w\in D\cup H$ put $g(w)=|N(w)\cap D|$. Use the incidence matrix between $I$ and $N(w)$. Every nontrivial component has equally many rows and columns, of odd size $s\ge3$. Projections of other columns onto its row set $R$ are empty or odd and proper \cite[Sec.~2]{Z67}. The component columns stay within $R$. Write $W$ for the number of columns meeting $R$ oddly and $N$ for the columns missing it. Then
+\[
+ d=s+W+|N|.
+\]
+On the $16-s$ remaining labels the Gram matrix of $N$ is $I_{\rm mat}+J$, by subtracting the cut Gram from the full Gram. For $s\le13$ it has rank $15-s$. The rows have even weight and $N$ is nonempty, so $|N|\ge16-s$. For $s=3$, counting incidences gives $45\le6+W$. For $s=5$, columns taking at least three labels of $R$ meet pairwise and hence number at most 15. Thus $75\le10+W+30$. Both contradict $d\le50$.
+
+Two components must consequently have sizes $7,7$ or $7,9$. In the first case $W\ge31$ for the first component by the seven-label computation in \file{CellSize.colorBound}, adapting the certificate of \cite[Sec.~3]{Z67}. The seven columns of the second lie in $N$. Choose a label outside both. Among the remaining columns of $N$ meeting the second component, those through the chosen label sum on the second component to $\one$, by the Gram identity. Those avoiding it do too, since the seven internal columns contribute even row sums. Each class contains at least three columns by oddness and properness. This gives $d\ge7+31+13=51$.
+
+In the $7,9$ case all neighbours of $w$ belong to $D$. Adding row $w$ of $G$ to the sum of the rows in the first component gives the indicator of $D\cup\{x\}$. Indeed each exterior column meets both components oddly. Pairing this indicator with any row $y$ gives $g(y)\equiv G_{xy}\pmod2$. In particular $g(y)$ is even on $D\cup H$. A positive even value there requires two components and hence equals 16. This is impossible on $D$, whose vertices have neighbours in $I$. Thus $D\cup\{x\}$ is independent and every vertex adjacent to it has all its neighbours in it. Connectedness makes the graph bipartite, impossible for an odd-order regular graph of positive degree.
+
+A single component of size 15 would leave one label. Every other column would contain it, by evenness and the odd-or-empty rule. This gives $d=15+15=30$. We have proved that $g(w)$ is zero or odd and at most 13.
+
+\paragraph{At most three distant vertices.}
+Write $a_i$ for row $i$ of $G$ and $U=\langle a_i:i\in I\rangle$. Its dimension is 15. The rows sum to zero by $G^2=0$, and pairing a relation with $a_j a_k$ (coordinatewise product, $j,k\in I$ distinct) gives $\sum_{i\ne j,k}c_i=0$. Thus all coefficients are equal. The restriction of the row space to $I$ also has rank 15 by transposition. Its kernel contains $U$ by independence, leaving a quotient of dimension at most $32-15-15=2$.
+
+For $w\in H$, $a_w$ belongs to this kernel. On distinct labels $i,j$ the bit $a_w\cdot(a_i a_j)$ is the edge indicator of the clique on the unique active row set $R_w$, or zero for an empty set. Compare two such rows, allowing the zero vector with empty set as well. If their difference is $\sum c_i a_i$, evaluation at $x$ gives $\sum c_i=0$. Thus the difference of the edge indicators on $i,j$ equals $c_i+c_j$. Their sums on each triangle coincide.
+
+A triangle has odd sum exactly when at least two labels lie in the clique. A pair belongs to the clique exactly when every completion to a triangle has odd sum, since at least three labels lie outside. Consequently the two edge indicators agree, all $c_i$ coincide, and the rows are equal. There are no twins and no zero rows. The distant vertices therefore determine distinct nonzero classes, so $|H|\le3$. Any such vertex would have at least $16-2=14$ neighbours in $D$, a contradiction. Nor can $H$ be empty, for then $g(y)=16-|S_y|$ would be positive and even for $y\in D$. This completes the proof.\hfill Q.E.D.
+
+\section{Verification and attribution}
+The result is \file{PC90318.Graph.orderAtLeast69} in \file{Order69.lean}. The source archive at \href{https://github.com/polioyster-ux/PC-90318-Lean69}{the accompanying repository} contains the full Lean 4.19.0 development, build scripts and verification logs. Run \file{sh Check.sh} or \file{./Check.ps1} after extraction. The formal proof uses elementary binary vector spaces and explicit dimension bounds. In particular \file{Quotient67} implements the quotient count by eliminating two families of fifteen directions. The audit checks the transitive axiom set against \file{propext}, \file{Classical.choice} and \file{Quot.sound}. No external search output is assumed by the theorem.
+
+The proof builds on the incidence and recutting arguments of Zhang and Cui and on the earlier bound of 63. OpenAI Codex (GPT-6) developed the proof arguments, implemented the Lean formalization, ran checks and drafted this manuscript. This is a partial result on PC-90318. It supplies neither an example at order 69 nor a proof of the conjecture for all orders.
+
+\clearpage\paragraph{Reading the formal proof.}
+The modules listed here locate the key transitions in the argument. Each entry is part of the proof distribution. The build scripts compile dependencies first.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\hline
+Mathematical step & Lean source files\\ \hline
+Graph tests and connectivity & PC90318, GraphSteps\\
+Residual configurations & Bounds, TightFive, Six67, Residual67\\
+Two singletons & Circuits, ProductBound, Joint67\\
+Six singleton labels & SixTypes, SixGroups, SixPartition\\
+Finite implication and counts & PackSix, PackTest, AllowedSix, SixLoads\\
+Changed incidence matrix & Recut, CellSize, CellCount, TwoCells\\
+Last layer & Quotient67, Signature67, Independent67\\
+Main theorem and audit & Order69, Audit69\\ \hline
+\end{tabular}
+\end{center}
+For background on the doubly even code bound used in the earlier work, see \cite{Doran} and the reference to \cite{Gaborit} there. The code estimate in the formal proof is derived internally by a finite character sum. The mathematical citations are independent of the build.
+\begin{thebibliography}{99}
+\bibitem{Majid} S. Majid. Quantum Riemannian geometries on graphs over $\mathbb F_2$. Preprint, 2026. Theorem 4.1, Lemma 4.2, Propositions 4.3--4.4 and Conjecture 4.7. \href{https://arxiv.org/abs/2611.39915}{Source}
+\bibitem{Lean} tomato414941. Flat Co-Eulerian Graphs over F2: Structural Bounds and Odd-Order Non-Existence Below Order 29 (Lean 4). Zenodo, 2026. DOI 10.5281/zenodo.24733435. \href{https://doi.org/10.5281/zenodo.24733435}{Source}
+\bibitem{Problem} X. Zhang and Z. Cui. Must every connected odd-order graph with a flat binary quantum Levi-Civita connection be a cycle? Physics Commons PC-90318, proposal 3002, 2026. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3002}{Source}
+\bibitem{Degree} X. Zhang and Z. Cui. Flat binary graph geometries beyond degree eight. Research note, 18 December 2026, pp. 2--17, 20. Revision f46c295. \href{https://raw.githubusercontent.com/DelicateNorman/pc-90318/f46c295248a76f7a31fe349a380bed0426df63a0/proof.pdf}{Source}
+\bibitem{Cuts} X. Zhang and Z. Cui. Parity cuts and the 53-vertex bound. Supplement, 18 December 2026, pp. 2--7, 12--13. Revision f46c295. \href{https://raw.githubusercontent.com/DelicateNorman/pc-90318/f46c295248a76f7a31fe349a380bed0426df63a0/bounds/proof.pdf}{Source}
+\bibitem{Submission} X. Zhang and Z. Cui. Flat odd-order noncycles require degree at least 16 and order at least 53. Physics Commons submission 3122, 2026. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3122}{Source}
+\bibitem{P63} N. Polikarpova. A lower bound of 63 vertices for odd-order counterexamples to Majid's flat graph conjecture. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3250}{Physics Commons 3250}. \href{https://github.com/polioyster-ux/PC-90318/blob/b169a8b9c88f314e7596165b5b30b1bc0eeab9aa/Article.tex}{Article source}.
+\bibitem{Z67} X. Zhang and Z. Cui. Recutting binary graph neighbourhoods: a 67-vertex bound. \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/3368}{Physics Commons 3368}. \href{https://github.com/DelicateNorman/pc-90318-cut67/blob/fb17eaea6524bebaa60f9182e5d5238c7302dbe6/submission/proof.md}{Proof and dependencies}.
+\bibitem{Doran} C. F. Doran, M. G. Faux, S. J. Gates Jr., T. H\"ubsch, K. M. Iga, G. D. Landweber and R. L. Miller. Codes and supersymmetry in one dimension. Advances in Theoretical and Mathematical Physics 15 (2011), 1909--1970. See pp. 1946--1947 and Appendix B.1. DOI 10.4310/ATMP.2011.v15.n6.a7. \href{https://archive.intlpress.com/site/pub/files/_fulltext/journals/atmp/2011/0015/0006/ATMP-2011-0015-0006-a007.pdf}{Journal PDF}
+\bibitem{Gaborit} P. Gaborit. Mass formulas for self-dual codes over $\mathbb Z_4$ and $\mathbb F_q+u\mathbb F_q$ rings. IEEE Transactions on Information Theory 42 (1996), 1222--1228. DOI 10.1109/18.508845. \href{https://api.crossref.org/works/10.1109/18.508845}{Crossref metadata}
+\end{thebibliography}
+\end{document}
+
+
+
+
+

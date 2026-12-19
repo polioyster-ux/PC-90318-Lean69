@@ -1,0 +1,7 @@
+'PC90318.Graph.tensorCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.jointCount67' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.maskSmall' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.maskEqual' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.recutSmallImpossible' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.recutCapacity' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.lastLayer' depends on axioms: [propext, Quot.sound]
