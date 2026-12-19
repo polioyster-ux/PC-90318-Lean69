@@ -1,0 +1,4 @@
+'PC90318.Graph.SixMasks.test15' depends on axioms: [propext]
+'PC90318.Graph.SixMasks.test33' depends on axioms: [propext]
+'PC90318.Graph.SixMasks.allChecks' depends on axioms: [propext]
+'PC90318.Graph.SixMasks.verified' depends on axioms: [propext, Quot.sound]

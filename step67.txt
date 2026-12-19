@@ -1,0 +1,14 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Checking TightFive
+'PC90318.Graph.noExtra' depends on axioms: [propext, Quot.sound]
+'PC90318.Graph.five39' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Six67
+'PC90318.Graph.tripleSideSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.distinguishedSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.excludeSix67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Residual67
+'PC90318.Graph.threeMissTwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC90318.Graph.residual67' depends on axioms: [propext, Classical.choice, Quot.sound]
+PC90318.Graph.residual67 {α : Type} (G : Graph α) [DecidableEq α] (flat : G.Flat) (conn : G.Connected)
+  (odd : G.V.length % 2 = 1) (order : 3 < G.V.length) (small : G.V.length ≤ 67) :
+  ∃ x L, G.deg x = 16 ∧ G.Cover x (fun y => decide (0 < G.codeg x y)) L ∧ G.LastShapes x L
